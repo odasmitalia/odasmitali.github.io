@@ -30,10 +30,16 @@ td,th{border-bottom:1px solid var(--line);padding:.4rem .8rem .4rem 0;text-align
 .row i{display:block;height:.9rem;background:#c4c8ce}.row.s i{background:var(--acc)}.row b{font:600 .85rem var(--hd);text-align:right}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 footer{border-top:2px solid var(--ink);padding:1.5rem 1rem;color:var(--mut);font-size:.85rem;text-align:center}
+main,footer{position:relative;z-index:1}@media print{#net{display:none}}
+.brand{display:flex;align-items:center;gap:.6rem}.brand img{height:40px;width:auto;display:block}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(assets/logo-odasm.png) center/min(72vmin,640px) no-repeat;opacity:.13}
+@media print{body::before{display:none}}
 </style>
+<link rel="icon" type="image/png" href="assets/logo-odasm-sm.png">
+<meta property="og:image" content="https://odasm.it/assets/logo-odasm.png">
 </head>
 <body>
-<header><div class="top"><a class="brand" href="index.html#panorama">ODASM Italia</a>
+<header><div class="top"><a class="brand" href="index.html#panorama"><img src="assets/logo-odasm-sm.png" alt="" width="40" height="40"><span>ODASM Italia</span></a>
 <nav aria-label="Principale"><a href="index.html#panorama">Panorama</a><a href="index.html#mappa">Mappa</a><a href="index.html#confronti">Confronti</a><a href="index.html#criticita">Criticità</a><a href="index.html#comunita">Comunità</a><a href="stigma.html" aria-current="page">Stigma tecnologico</a><a href="parma.html">Parma, caso pilota</a><a href="odasmia.html">Odasmia</a></nav></div></header>
 <main>
 <h1>Stigma tecnologico: la fotografia dei dati</h1>
@@ -116,5 +122,6 @@ footer{border-top:2px solid var(--ink);padding:1.5rem 1rem;color:var(--mut);font
 <p>Fonti: Istat (cause di morte 2021 e 2022, BES dei territori, migrazioni 2023-24 e 2024-25, Giornata mondiale della salute mentale 2025, Annuario statistico regionale Valle d’Aosta 2025), Ministero della Salute (SISM), Eurostat, ISS (HBSC 2022), dati ODASM per Parma (Report DAISM-DP AUSL Parma 2024, audit open data di odasmpr.github.io). Mappa dei suicidi 2021 nella pagina <a href="index.html#mappa">Mappa</a>. Intervista sul concetto di stigma tecnologico: <a href="https://www.sociale.it/news/stigma-tecnologico-quando-i-dati-sulla-salute-mentale-non-ci-sono-o-arrivano-tardi/" rel="noopener">sociale.it</a>. Il caso locale è in <a href="parma.html">Parma, caso pilota</a>.</p>
 </main>
 <footer>ODASM Italia, dati aperti sulla salute mentale.</footer>
+<script defer src="net.js"></script>
 </body>
 </html>

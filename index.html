@@ -51,11 +51,17 @@ pre{background:#f6f7f8;padding:1rem;overflow-x:auto;font-size:.8rem}
 footer{border-top:2px solid var(--ink);padding:1.5rem 1rem;color:var(--mut);font-size:.85rem;text-align:center}
 @media(prefers-reduced-motion:no-preference){svg.m path{transition:fill .25s}}
 .num{border-top:3px solid var(--ink);padding:.8rem 0}.num b{display:block;font:700 2rem/1.1 var(--hd)}.num span{display:block;margin:.2rem 0}.num small{color:var(--mut)}
+main,footer{position:relative;z-index:1}@media print{#net{display:none}}
+.brand{display:flex;align-items:center;gap:.6rem}.brand img{height:40px;width:auto;display:block}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(assets/logo-odasm.png) center/min(72vmin,640px) no-repeat;opacity:.13}
+@media print{body::before{display:none}}
 </style>
+<link rel="icon" type="image/png" href="assets/logo-odasm-sm.png">
+<meta property="og:image" content="https://odasm.it/assets/logo-odasm.png">
 </head>
 <body>
 <a class="skip" href="#cont">Vai al contenuto</a>
-<header><div class="top"><a class="brand" href="#panorama">ODASM Italia</a>
+<header><div class="top"><a class="brand" href="#panorama"><img src="assets/logo-odasm-sm.png" alt="" width="40" height="40"><span>ODASM Italia</span></a>
 <nav aria-label="Principale"><a href="#panorama">Panorama</a><a href="#mappa">Mappa</a><a href="#confronti">Confronti</a><a href="#criticita">Criticità</a><a href="#comunita">Comunità</a><a href="stigma.html">Stigma tecnologico</a><a href="parma.html">Parma, caso pilota</a><a href="odasmia.html">Odasmia</a><a href="#metodo">Metodo</a></nav></div></header>
 <main id="cont">
 <noscript><p class="warn">Il sito richiede JavaScript per mostrare mappe e grafici.</p></noscript>
@@ -247,5 +253,6 @@ $$("a[data-n]",list).forEach(a=>a.onclick=()=>track("association_open",{n:a.data
 if(reg){const{P,W,H}=proj(reg.features);box.innerHTML=`<svg class="m" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sedi sulla mappa d’Italia">`+reg.features.map(f=>`<path d="${path(f.geometry,P)}" class="na" style="cursor:default"/>`).join("")+L.filter(a=>a.lat!=null&&a.lon!=null).map(a=>{const[x,y]=P([a.lon,a.lat]);return`<circle cx="${x}" cy="${y}" r=".1" fill="#0b5fff"><title>${esc(a.nome)}</title></circle>`}).join("")+"</svg>"}};
 sel.onchange=()=>{track("filter_type",{t:sel.value});draw()};draw()}
 </script>
+<script defer src="net.js"></script>
 </body>
 </html>

@@ -46,10 +46,17 @@ button:hover{background:#e6efff}button[aria-pressed=false]{opacity:.35}
 .kib{position:absolute;top:0;width:7px;height:7px;border-radius:50%;background:#d9480f;animation:drop .9s ease-in forwards}
 @keyframes drop{to{transform:translateY(70px);opacity:.2}}
 @media(prefers-reduced-motion:reduce){.hop .ci,.kib{animation:none}}
+main,footer{position:relative;z-index:1}@media print{#net{display:none}}
+.map{background:#fff}
+.brand{display:flex;align-items:center;gap:.6rem}.brand img{height:40px;width:auto;display:block}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url(assets/logo-odasm.png) center/min(72vmin,640px) no-repeat;opacity:.13}
+@media print{body::before{display:none}}
 </style>
+<link rel="icon" type="image/png" href="assets/logo-odasm-sm.png">
+<meta property="og:image" content="https://odasm.it/assets/logo-odasm.png">
 </head>
 <body>
-<header><div class="top"><a class="brand" href="index.html#panorama">ODASM Italia</a><nav aria-label="Principale"><a href="index.html#panorama">Panorama</a><a href="index.html#mappa">Mappa</a><a href="index.html#confronti">Confronti</a><a href="index.html#criticita">Criticità</a><a href="index.html#comunita">Comunità</a><a href="stigma.html">Stigma tecnologico</a><a href="parma.html">Parma, caso pilota</a><a href="odasmia.html" aria-current="page">Odasmia</a></nav></div></header>
+<header><div class="top"><a class="brand" href="index.html#panorama"><img src="assets/logo-odasm-sm.png" alt="" width="40" height="40"><span>ODASM Italia</span></a><nav aria-label="Principale"><a href="index.html#panorama">Panorama</a><a href="index.html#mappa">Mappa</a><a href="index.html#confronti">Confronti</a><a href="index.html#criticita">Criticità</a><a href="index.html#comunita">Comunità</a><a href="stigma.html">Stigma tecnologico</a><a href="parma.html">Parma, caso pilota</a><a href="odasmia.html" aria-current="page">Odasmia</a></nav></div></header>
 <main>
 <h1>Odasmia Italia, la città dei dati</h1>
 <p class="lead">Ogni regione è un isolato; ogni blocco è una categoria di suicidi registrati nel 2021 e l’altezza è la frequenza. Sui valori più alti si siede un gatto, e più gatti ci sono, più alta è la frequenza. I blocchi bianchi sono i dati che non ci sono.</p>
@@ -125,5 +132,6 @@ $("#bowl").onclick=()=>{n++;$("#cnt").textContent=n;track("odetta_feed",{n});
 $("#tab").innerHTML="<tr><th>Regione"+C.map(c=>"<th>"+c.t).join("")+"<th>Casi</tr>"+R.map(r=>"<tr><td>"+r[0]+r[4].map(v=>"<td>"+(v==null?"n.d.":fmt(v))).join("")+"<td>"+r[5]+"</tr>").join("");
 render();
 </script>
+<script defer src="net.js"></script>
 </body>
 </html>

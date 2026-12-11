@@ -115,3 +115,11 @@ La pagina usa solo dati citati in chiaro. Il caso di Parma (7 suicidi su circa 3
 **Umami:** `data-domains` contiene già `odasm.it`, `www.odasm.it` e `parma.odasm.it`; se usi due ID separati, mettine uno per sito.
 
 **Licenze:** il sito di Parma si dichiara CC BY-NC-SA 4.0 nel testo e CC BY 4.0 nel footer: uniformalo. Il footer di questo sito dice ancora "da definire", e i dati IHME hanno condizioni non commerciali.
+
+## Effetto rete (net.js)
+
+Sfondo animato con parole della salute mentale, incluso in tutte le pagine con `<script defer src="net.js"></script>`. In cima al file puoi cambiare l’elenco `WORDS`, i colori `COLORS` e la distanza dei collegamenti `LINK`. Con `prefers-reduced-motion` l’animazione è ferma, si ferma anche quando la scheda è nascosta, e non compare in stampa. L’elenco non contiene volutamente la parola “suicidio”.
+
+## Logo
+
+`assets/logo-odasm.png` (grande, usato come filigrana centrale fissa a opacità 13%) e `assets/logo-odasm-sm.png` (nell’intestazione, link alla home, e come icona della scheda). Per cambiare l’intensità della filigrana modifica `opacity` in `body::before`; per toglierla elimina quella regola.
